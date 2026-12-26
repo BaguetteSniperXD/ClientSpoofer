@@ -3,7 +3,7 @@ plugins {
     alias(libs.plugins.minotaur)
 }
 
-group = "de.fabiexe"
+group = "de.BaguetteSniperXD"
 version = "1.4.0"
 
 repositories {
