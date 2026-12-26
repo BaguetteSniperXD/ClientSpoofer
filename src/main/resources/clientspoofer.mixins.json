@@ -1,0 +1,25 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "de.BaguetteSniperXD.clientspoofer.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "AnvilMenuMixin",
+    "LanguageAccessor"
+  ],
+  "client": [
+    "DownloadQueueMixin",
+    "client.AbstractSignEditScreenMixin",
+    "client.AnvilScreenMixin",
+    "client.CameraMixin",
+    "client.ClientBrandRetrieverMixin",
+    "client.ConnectionMixin",
+    "client.DebugRendererMixin",
+    "client.KnownPacksManagerMixin",
+    "client.LanguageManagerAccessor",
+    "client.MultiPlayerGameModeMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

@@ -1,0 +1,17 @@
+[versions]
+fabric-loom = "1.19.7"
+fabric-loader = "0.20.1"
+fabric-api = "0.169.2+26.4"
+minecraft = "26.4"
+minotaur = "2.9.0"
+modmenu = "22.0.0-beta.2"
+
+[plugins]
+fabric-loom = { id = "net.fabricmc.fabric-loom", version.ref = "fabric-loom" }
+minotaur = { id = "com.modrinth.minotaur", version.ref = "minotaur" }
+
+[libraries]
+fabric-loader = { module = "net.fabricmc:fabric-loader", version.ref = "fabric-loader" }
+fabric-api = { module = "net.fabricmc.fabric-api:fabric-api", version.ref = "fabric-api" }
+minecraft = { module = "com.mojang:minecraft", version.ref = "minecraft" }
+modmenu = { module = "com.terraformersmc:modmenu", version.ref = "modmenu" }

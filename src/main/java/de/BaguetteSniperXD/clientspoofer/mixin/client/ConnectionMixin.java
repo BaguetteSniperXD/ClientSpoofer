@@ -1,0 +1,49 @@
+package de.BaguetteSniperXD.clientspoofer.mixin.client;
+
+import de.BaguetteSniperXD.clientspoofer.ClientSpooferOptions;
+import de.BaguetteSniperXD.clientspoofer.SpoofMode;
+import io.netty.channel.ChannelFutureListener;
+import net.minecraft.client.Minecraft;
+import net.minecraft.network.Connection;
+import net.minecraft.network.protocol.Packet;
+import net.minecraft.network.protocol.common.ServerboundCustomPayloadPacket;
+import net.minecraft.network.protocol.common.custom.BrandPayload;
+import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
+import net.minecraft.network.protocol.common.custom.DiscardedPayload;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+
+@Mixin(Connection.class)
+public class ConnectionMixin {
+    @Inject(method = "sendPacket", at = @At("HEAD"), cancellable = true)
+    public void sendPacket(Packet<?> packet, ChannelFutureListener channelFutureListener, boolean bl, CallbackInfo ci) {
+        if (packet instanceof ServerboundCustomPayloadPacket(CustomPacketPayload payload)) {
+            if (!(payload instanceof DiscardedPayload) && !(payload instanceof BrandPayload)) {
+                // Don't block packets during connection phase (when player is null)
+                if (Minecraft.getInstance().player == null) {
+                    return;
+                }
+                SpoofMode spoofMode = ClientSpooferOptions.effectiveSpoofMode();
+                if (spoofMode == SpoofMode.OFF) {
+                    return;
+                } else if (spoofMode == SpoofMode.MODDED) {
+                    for (String mod : ClientSpooferOptions.ALLOWED_MODS) {
+                        if (payload.type().id().toString().toLowerCase().startsWith(mod.toLowerCase())) {
+                            return;
+                        }
+                    }
+                } else if (spoofMode == SpoofMode.CUSTOM &&
+                        ClientSpooferOptions.DISABLE_CUSTOM_PAYLOADS) {
+                    for (String channel : ClientSpooferOptions.ALLOWED_CUSTOM_PAYLOAD_CHANNELS) {
+                        if (payload.type().id().toString().toLowerCase().startsWith(channel.toLowerCase())) {
+                            return;
+                        }
+                    }
+                }
+                ci.cancel();
+            }
+        }
+    }
+}

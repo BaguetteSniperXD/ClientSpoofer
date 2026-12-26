@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "id": "clientspoofer",
+  "version": "${version}",
+  "name": "Client Spoofer",
+  "description": "This mod hides your client name and your mod list from servers.",
+  "authors": ["Fabi.exe"],
+  "contact": {
+    "sources": "https://github.com/Alphaslither/ClientSpoofer",
+    "issues": "https://github.com/Alphaslither/ClientSpoofer/issues"
+  },
+  "license": "MIT",
+  "icon": "assets/clientspoofer/icon.png",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["de.BaguetteSniperXD.clientspoofer.ClientSpoofer"],
+    "modmenu": ["de.BaguetteSniperXD.clientspoofer.integration.ModMenuIntegration"]
+  },
+  "mixins": ["clientspoofer.mixins.json"],
+  "depends": {
+    "fabricloader": "*",
+    "minecraft": "${minecraft_version}",
+    "fabric-networking-api-v1": "*"
+  },
+  "recommends": {
+    "modmenu": ">=${modmenu_version}"
+  }
+}

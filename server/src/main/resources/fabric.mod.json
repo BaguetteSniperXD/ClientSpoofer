@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "id": "clientspoofer_server",
+  "version": "${version}",
+  "name": "Client Spoofer Server",
+  "description": "Server-side extension for Client Spoofer that disables spoofing for connections to this server.",
+  "authors": ["Fabi.exe"],
+  "license": "MIT",
+  "environment": "server",
+  "entrypoints": {
+    "server": ["de.BaguetteSniperXD.clientspoofer.server.ClientSpooferServer"]
+  },
+  "depends": {
+    "fabricloader": "*",
+    "minecraft": "${minecraft_version}",
+    "fabric-networking-api-v1": "*"
+  }
+}
